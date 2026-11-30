@@ -1,8 +1,8 @@
 # Politeia loop status
-updated: 2026-11-29T19:49:15-06:00
-state: between iterations
-milestone: M0 (Bootstrap and deploy)
-iteration: 1   stalls on this milestone: 0
+updated: 2026-11-29T19:49:32-06:00
+state: claude exited 1; sleeping 2 min
+milestone: M1 (Principle dimensions)
+iteration: 2   stalls on this milestone: 0
 pages: https://mthompsen.github.io/politeia/
 
 ## gates
@@ -21,7 +21,8 @@ M11 FAIL
 
 ## last gate output
 ```
-M0: PASS
+M1: FAIL
+ - data/dimensions.json missing or not a list
 ```
 
 ## journal tail
