@@ -1,8 +1,8 @@
 # Politeia loop status
-updated: 2026-11-29T20:41:16-06:00
-state: between iterations
+updated: 2026-11-29T20:41:26-06:00
+state: HALTED: 14 iterations on M1 without passing; needs guidance in state/GUIDANCE.md then rm state/PAUSE
 milestone: M1 (Principle dimensions)
-iteration: 15   stalls on this milestone: 14
+iteration: 16   stalls on this milestone: 14
 pages: https://mthompsen.github.io/politeia/
 
 ## gates
