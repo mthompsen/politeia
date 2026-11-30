@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Politeia question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#8A2C3B}a:hover{color:#5E1D28}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1D29; background: #F6F5F1; min-height: 100vh; display: flex; flex-direction: column">
+  <header style="border-bottom: 1px solid #D9D6CC">
+    <div style="max-width: 800px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" style="font-family: 'EB Garamond', Georgia, serif; font-size: 24px; font-weight: 600; color: #1A1D29; text-decoration: none">Politeia</a>
+      <span style="font-size: 14px; color: #5A5E6E">Progress is saved on this device</span>
+    </div>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 48px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; color: #5A5E6E; font-variant-numeric: tabular-nums">
+        <span>Question 14 of about [LENGTH]</span>
+        <span>Leading match so far is still open</span>
+      </div>
+      <div role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="22" style="height: 6px; background: #E4E1D8; border-radius: 3px; overflow: hidden">
+        <div style="width: 22%; height: 6px; background: #8A2C3B"></div>
+      </div>
+    </div>
+
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 24px">
+      <legend style="padding: 0; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8A2C3B">Which reason is closest to yours?</span>
+        <span style="font-family: 'EB Garamond', Georgia, serif; font-size: 34px; line-height: 1.25; display: block">A law forbids a business from paying workers less than a living wage. Suppose you support it. Why?</span>
+      </legend>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{options}}" as="o" hint-placeholder-count="5">
+          <button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="{{o.style}}">
+            <span style="{{o.dot}}" aria-hidden="true"></span>
+            <span style="font-size: 17px; line-height: 1.5">{{o.label}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </fieldset>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid #D9D6CC; padding-top: 24px">
+      <a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid #C9C5B9; border-radius: 6px; color: #1A1D29; text-decoration: none; font-weight: 500">Back</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <button type="button" style="min-height: 48px; padding: 0 20px; border: 0; background: transparent; color: #3F4354; font: inherit; font-weight: 500; cursor: pointer">None of these fits</button>
+        <a href="Results.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #1A1D29; color: #F6F5F1; border-radius: 6px; text-decoration: none; font-weight: 600">Next</a>
+      </div>
+    </div>
+
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A5E6E">Some questions ask for a reason, some ask you to choose between two goods, and some describe a situation. There are no trick questions and no right answers.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 'b' }; }
+  renderVals() {
+    const raw = [
+      { id: 'a', label: 'Workers and employers should be free to agree terms, but this law corrects a market that is not truly free.' },
+      { id: 'b', label: 'A just wage is owed in justice: enough to support a worker and a family, whatever the market would pay.' },
+      { id: 'c', label: 'It moves wealth back toward the workers who produce it and away from those who own capital.' },
+      { id: 'd', label: 'A fair society arranges its rules so that the least advantaged are as well off as possible.' },
+      { id: 'e', label: 'It keeps families and communities stable, which matters more than any economic theory.' }
+    ];
+    const options = raw.map((o) => {
+      const on = this.state.picked === o.id;
+      return {
+        ...o,
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ picked: o.id }),
+        style: 'display: flex; gap: 16px; align-items: flex-start; text-align: left; width: 100%; min-height: 56px; padding: 18px 20px; border-radius: 8px; cursor: pointer; font: inherit; color: #1A1D29; ' + (on ? 'background: #FFFFFF; border: 2px solid #8A2C3B' : 'background: #FFFFFF; border: 1px solid #C9C5B9; margin: 1px'),
+        dot: 'flex: none; width: 18px; height: 18px; margin-top: 4px; border-radius: 50%; box-sizing: border-box; ' + (on ? 'border: 6px solid #8A2C3B' : 'border: 2px solid #8C8F9C')
+      };
+    });
+    return { options };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+node_modules/
+site/dist/
+corpus/texts/
+index/
+logs/
+state/iter
+state/stall
+state/last_mid
+state/PAUSE
+.pytest_cache/

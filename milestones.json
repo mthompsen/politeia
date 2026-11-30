@@ -1,0 +1,125 @@
+[
+  {
+    "id": "M0",
+    "title": "Bootstrap and deploy",
+    "goal": "Repo is public on GitHub, the Pages workflow builds and deploys, a placeholder page is live at the Pages URL, Python package skeleton and pytest run green.",
+    "acceptance": [
+      "git remote 'origin' points at GitHub",
+      ".github/workflows/pages.yml exists",
+      "Pages site returns HTTP 200",
+      "politeia/__init__.py exists and `pytest -q` passes (at least one test)"
+    ]
+  },
+  {
+    "id": "M1",
+    "title": "Principle dimensions",
+    "goal": "Define 12 to 18 first-principle dimensions of political philosophy. Each has a definition, a set of discrete positions (or an ordered scale with labelled anchors), why it separates traditions, and literature sources. Dimensions must not collapse into left/right.",
+    "acceptance": [
+      "data/dimensions.json: 12 to 18 dimensions",
+      "each: id, name, definition, kind ('nominal' or 'ordinal'), positions (>= 2, each id/label/description), rationale, sources (>= 1)"
+    ]
+  },
+  {
+    "id": "M2",
+    "title": "Philosopher roster and genera",
+    "goal": "Choose at least 60 philosopher-stages spanning ancient to contemporary and all major traditions including underrepresented ones. Define at least 10 genera. Each philosopher lists genera, dates, key works.",
+    "acceptance": [
+      "data/genera.json: >= 10 genera with id, name, description",
+      "data/philosophers.json: >= 60 entries with id, name, stage, years, genera (>=1, valid ids), works (>=1)",
+      "every genus has >= 3 philosophers",
+      "at least 15 philosophers active before 1900 and 15 after 1945"
+    ]
+  },
+  {
+    "id": "M3",
+    "title": "Primary source ingestion",
+    "goal": "Ingest public-domain or openly licensed primary texts (Project Gutenberg, Wikisource, Perseus, New Advent, marxists.org, Online Library of Liberty where licensed) into corpus/texts with a provenance manifest. Copyrighted works get bibliographic entries only (license 'reference-only', no text).",
+    "acceptance": [
+      "corpus/manifest.json: >= 80 entries with id, philosopher_id, title, url, license, sha256 (sha256 required when text present)",
+      "license in {public-domain, cc-by, cc-by-sa, gfdl, reference-only}",
+      "every non reference-only entry has corpus/texts/<id>.txt whose sha256 matches",
+      ">= 70% of philosophers active before 1930 have at least one full text"
+    ]
+  },
+  {
+    "id": "M4",
+    "title": "Keyword search and passage retrieval",
+    "goal": "Chunk texts into passages with stable ids, build a full-text search index (SQLite FTS5 or BM25), and write per-dimension keyword and concept lists (with era-appropriate vocabulary and translations' terms) used to retrieve candidate passages per philosopher x dimension.",
+    "acceptance": [
+      "data/keywords.json covers every dimension with >= 8 terms",
+      "tests/test_search.py exists and passes",
+      "reports/retrieval.json: for every philosopher with full texts, candidate passage counts per dimension"
+    ]
+  },
+  {
+    "id": "M5",
+    "title": "Classification (coding) with multiple blinded coders",
+    "goal": "Code every philosopher on every dimension from retrieved evidence. Each cell coded by >= 2 independent blinded passes; adjudicate disagreements in a third pass that records its reasoning. Compute Krippendorff's alpha.",
+    "acceptance": [
+      "data/codings.json: list of cells {philosopher_id, dimension_id, coders:[{position|no_view, confidence, evidence}], final, final_confidence, evidence}",
+      "cells cover >= 90% of philosopher x dimension pairs",
+      "every cell has >= 2 coders",
+      "every final code that is not no_view has >= 1 evidence item (passage_id or citation)",
+      "reports/agreement.json has numeric overall krippendorff_alpha"
+    ]
+  },
+  {
+    "id": "M6",
+    "title": "Data-driven taxonomy",
+    "goal": "Embed philosophers in principle space (handle nominal dimensions properly, e.g. one-hot or Gower distance), cluster them, compare clusters to conventional genera (adjusted Rand index), and produce the genus mapping used by the site. Write up surprising placements.",
+    "acceptance": [
+      "reports/taxonomy.json has numeric 'ari', 'clusters' list, and 'notes'",
+      "data/genera_mapping.json maps every philosopher id to genus weights summing to 1"
+    ]
+  },
+  {
+    "id": "M7",
+    "title": "Item bank generation",
+    "goal": "Generate a pool of questions. Types: likert, forced_choice (trade-off between two goods), justification (pick the reason closest to yours), scenario. Each item maps to dimensions with loadings and gives each philosopher's expected response derived from codings. Lint the bank.",
+    "acceptance": [
+      "data/items.json: >= 200 items, each with id, type, text, options, loadings (non-empty), expected (map philosopher_id -> response)",
+      "every dimension has >= 8 items loading on it",
+      "among likert items, reverse-keyed share between 0.3 and 0.7",
+      "reports/item_lint.json has errors == 0"
+    ]
+  },
+  {
+    "id": "M8",
+    "title": "Scoring engine and adaptive selection",
+    "goal": "Implement scoring in TypeScript for the site (with a Python mirror for simulation): respondent position per dimension with uncertainty, distance to every philosopher (respecting nominal dims and philosopher no_view cells), softmax fit probabilities, genus aggregation, no-good-fit threshold, departures. Adaptive selection picks the next item that best separates the current top candidates.",
+    "acceptance": [
+      "site/src/engine.ts exists",
+      "politeia/engine.py exists",
+      "pytest passes",
+      "site unit tests pass (npm --prefix site run test:unit)"
+    ]
+  },
+  {
+    "id": "M9",
+    "title": "Automated validation by simulation",
+    "goal": "Simulate respondents from each philosopher profile with response noise, from mixtures of two philosophers, and from random profiles. Measure top-1 and top-3 recovery versus number of questions under adaptive selection, choose the test length, prune items with low discrimination, and record everything.",
+    "acceptance": [
+      "reports/simulation.json has chosen_length in [40,150], top1_at_length >= 0.6, top3_at_length >= 0.85, mixture_recovery (number), random_no_fit_rate (number), curve (list)"
+    ]
+  },
+  {
+    "id": "M10",
+    "title": "Site build, design and end-to-end tests",
+    "goal": "Build the site following design/. Pages: landing, test (adaptive, progress, back button, save progress locally), results (nearest philosophers with distances, genus probabilities, dimension chart, departures, no-fit message), philosopher pages, methodology. Accessible. Deploy.",
+    "acceptance": [
+      "npm --prefix site test passes (Playwright e2e)",
+      "reports/a11y.json has serious == 0 and critical == 0",
+      "live Pages URL returns 200 and contains 'data-politeia-version'"
+    ]
+  },
+  {
+    "id": "M11",
+    "title": "Methodology, limits and release",
+    "goal": "Write docs/methodology.md and the site methodology page: dimensions, roster, sources and licenses, coding procedure and agreement, taxonomy findings, item design, simulation results, limitations, and the human validation study that should follow. Final regression of all gates.",
+    "acceptance": [
+      "docs/methodology.md >= 1500 words with headings Sources, Validation, Limitations",
+      "LICENSE exists",
+      "all earlier gates still pass"
+    ]
+  }
+]

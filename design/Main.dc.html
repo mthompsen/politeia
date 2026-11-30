@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Politeia landing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#8A2C3B}a:hover{color:#5E1D28}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1D29; background: #F6F5F1; min-height: 100vh">
+  <header style="border-bottom: 1px solid #D9D6CC">
+    <nav style="max-width: 1120px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" style="font-family: 'EB Garamond', Georgia, serif; font-size: 28px; font-weight: 600; color: #1A1D29; text-decoration: none; letter-spacing: 0.02em">Politeia</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
+        <a href="#how" style="color: #3F4354; text-decoration: none">How it works</a>
+        <a href="#philosophers" style="color: #3F4354; text-decoration: none">Philosophers</a>
+        <a href="#method" style="color: #3F4354; text-decoration: none">Methodology</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section style="max-width: 1120px; margin: 0 auto; padding: 96px 24px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 64px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A2C3B">A test of first principles</p>
+        <h1 style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 64px; line-height: 1.05; letter-spacing: -0.01em">Find your place among the philosophers.</h1>
+        <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3F4354; max-width: 34rem">Most political quizzes ask what policies you like. Politeia asks why. It places you in a space of foundational commitments and tells you which thinkers stand nearest, which traditions they belong to, and where you part ways with them.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+          <a href="Quiz.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #1A1D29; color: #F6F5F1; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none">Begin the test</a>
+          <span style="font-size: 14px; color: #5A5E6E">[LENGTH] questions, adaptive. About [MINUTES] minutes. Saved on your device only.</span>
+        </div>
+      </div>
+
+      <figure style="margin: 0; background: #FFFFFF; border: 1px solid #D9D6CC; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+        <figcaption style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #5A5E6E">A sample result</figcaption>
+        <sc-for list="{{matches}}" as="m" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+              <span style="font-family: 'EB Garamond', Georgia, serif; font-size: 22px">{{m.name}}</span>
+              <span style="font-size: 14px; color: #5A5E6E; font-variant-numeric: tabular-nums">{{m.fit}}</span>
+            </div>
+            <div style="height: 8px; background: #ECEAE3; border-radius: 4px; overflow: hidden">
+              <div style="height: 8px; background: #2D5F6E; border-radius: 4px; width: {{m.width}}"></div>
+            </div>
+            <span style="font-size: 13px; color: #5A5E6E">{{m.genus}}</span>
+          </div>
+        </sc-for>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #5A5E6E; line-height: 1.5">Illustration only. Your result shows distances, the traditions behind them, and the principles where you depart.</p>
+      </figure>
+    </section>
+
+    <section id="how" style="background: #FFFFFF; border-top: 1px solid #D9D6CC; border-bottom: 1px solid #D9D6CC">
+      <div style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px">
+        <h2 style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 40px">How it works</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 40px">
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-family: 'EB Garamond', Georgia, serif; font-size: 32px; color: #8A2C3B">I</span>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600">Principles, not policies</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3F4354">Questions probe human nature, the source of authority, the end of the state, property, the common good and more. Two people can want the same law for opposite reasons; Politeia can tell them apart.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-family: 'EB Garamond', Georgia, serif; font-size: 32px; color: #8A2C3B">II</span>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600">Philosophers as species, traditions as genera</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3F4354">You are matched to particular thinkers at particular stages of their work. Traditions are read off the thinkers, and where the data cuts across the usual labels, we say so.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px">
+            <span style="font-family: 'EB Garamond', Georgia, serif; font-size: 32px; color: #8A2C3B">III</span>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600">Grounded in primary sources</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3F4354">Every thinker's position on every principle is coded from their own texts by independent passes, with citations and an agreement score you can inspect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophers" style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
+      <h2 style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 40px">Traditions in the test</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F4354; max-width: 44rem">Each tradition is coded by its strongest reading, in its own vocabulary, including the ones academic surveys tend to leave out.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-for list="{{genera}}" as="g" hint-placeholder-count="12">
+          <span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #C9C5B9; border-radius: 999px; font-size: 15px; background: #FFFFFF">{{g}}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <section id="method" style="max-width: 1120px; margin: 0 auto; padding: 0 24px 96px">
+      <div style="border-top: 1px solid #D9D6CC; padding-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px">
+        <h2 style="margin: 0; font-family: 'EB Garamond', Georgia, serif; font-weight: 500; font-size: 32px">What this test can and cannot tell you</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3F4354">It can locate you precisely in a space of principles and show your distance from each thinker. It cannot settle what the traditions are; those labels are partly convention. It has been validated by simulation, not yet on a large human sample. <a href="#method">Read the methodology</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top: 1px solid #D9D6CC">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #5A5E6E">
+      <span>Politeia. Open source. No accounts, no tracking.</span>
+      <a href="#method">Sources and licenses</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const matches = [
+      { name: 'Thomas Aquinas', fit: '0.81', width: '81%', genus: 'Thomist natural law' },
+      { name: 'Hilaire Belloc', fit: '0.74', width: '74%', genus: 'Distributism' },
+      { name: 'Alasdair MacIntyre (after 1981)', fit: '0.69', width: '69%', genus: 'Aristotelian communitarianism' },
+      { name: 'Jacques Maritain', fit: '0.63', width: '63%', genus: 'Christian democracy' }
+    ];
+    const genera = ['Classical liberalism', 'Egalitarian liberalism', 'Libertarianism', 'Thomist natural law', 'Distributism', 'Christian democracy', 'Traditionalist conservatism', 'Civic republicanism', 'Marxism', 'Anarchism', 'Confucianism', 'Islamic political thought'];
+    return { matches, genera };
+  }
+}
+</script>
+</body>
+</html>
