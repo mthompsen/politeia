@@ -1,8 +1,8 @@
 # Politeia loop status
-updated: 2026-11-29T20:08:48-06:00
-state: between iterations
+updated: 2026-11-29T20:09:08-06:00
+state: rate limited; sleeping 20 min
 milestone: M1 (Principle dimensions)
-iteration: 9   stalls on this milestone: 8
+iteration: 10   stalls on this milestone: 8
 pages: https://mthompsen.github.io/politeia/
 
 ## gates
